@@ -10,8 +10,8 @@
 
     function render() {
       var dark = root.getAttribute('data-theme') === 'dark';
-      btn.setAttribute('aria-pressed', String(dark));
       btn.textContent = dark ? 'Dark' : 'Light';
+      btn.setAttribute('aria-label', (dark ? 'Dark' : 'Light') + ' mode, switch to ' + (dark ? 'light' : 'dark'));
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', dark ? '#071417' : '#f6f7f9');
     }

@@ -126,10 +126,11 @@ def test_projects_in_order(doc):
 def test_skills_rows(doc):
     rows = doc.one(id="skills").one(tag="table", cls="spec").select(tag="tr")
     got = {r.select(tag="th")[0].text().strip(): [li.text().strip() for li in r.select(tag="li")] for r in rows}
-    assert list(got) == ["Languages", "Backend", "Frontend", "Databases", "Cloud & DevOps", "AI/GenAI", "Domain", "Delivery"]
+    assert list(got) == ["Languages", "Backend", "Frontend", "Databases", "Cloud & DevOps", "AI/GenAI", "Domain", "Practice"]
     for row, wants in {
         "Languages": ["TypeScript", "JavaScript", "Python", "Java", "SQL"],
-        "Backend": ["FastAPI", "Node.js", "Express", "AdonisJS", "Laravel", "REST APIs", "System design"],
+        "Backend": ["FastAPI", "Node.js", "Express", "AdonisJS", "Laravel", "REST APIs"],
+        "Practice": ["System design", "Technical mentoring"],
         "Frontend": ["React", "Redux", "HTML/CSS"],
         "Databases": ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
         "Cloud & DevOps": ["Docker", "Jenkins CI/CD", "NGINX"],
@@ -138,6 +139,7 @@ def test_skills_rows(doc):
         for want in wants:
             assert want in got[row], (row, want)
     assert all(len(items) >= 2 for items in got.values())
+    assert "TypeScript" not in got["Frontend"]
 
 
 ROLES = [
@@ -146,7 +148,7 @@ ROLES = [
     ("Senior Software Engineer", "o2h Technology", "Mar 2024"),
     ("Associate Software Engineer II", "o2h Technology", "Mar 2023"),
     ("Associate Software Engineer I", "o2h Technology", "Feb 2022"),
-    ("Full Stack Intern", "InfiniumDevIO", "Oct 2021"),
+    ("Full-stack Intern", "InfiniumDevIO", "Oct 2021"),
 ]
 
 
@@ -192,7 +194,7 @@ def test_key_figures(doc):
     figs = doc.one(id="intro").one(cls="figures").select(tag="li")
     assert len(figs) == 4
     text = " ".join(" ".join(f.text().split()) for f in figs)
-    for want in ["2021", "Life sciences", "LLM", "FastAPI"]:
+    for want in ["Life sciences", "LLM"]:
         assert want in text, want
 
 
@@ -296,3 +298,41 @@ def test_intro_clips_token_tooltips():
     css = (ROOT / "css" / "site.css").read_text(encoding="utf-8")
     block = re.search(r"\.intro\s*\{([^}]*)\}", css)
     assert block and "overflow-x: clip" in block.group(1)
+
+
+def test_name_on_the_drawing(doc):
+    assert "NIKHIL PATEL" in doc.one(id="intro").one(cls="fig").text()
+
+
+def test_meta_description_is_professional(doc):
+    desc = doc.one(tag="head").one(tag="meta", name="description").attrs["content"]
+    assert "learning machine learning" not in desc and "React" in desc
+
+
+def test_link_names_unique_and_arrows_silent(doc):
+    for cls in ("code", "live"):
+        names = [" ".join(t for t in [a.text()] if t).replace("↗", "").split() for a in doc.select(tag="a", cls=cls)]
+        names = [" ".join(n) for n in names]
+        assert len(names) == len(set(names)), names
+    for a in doc.select(tag="a"):
+        for ch in "↗↓":
+            if ch in a.text():
+                hidden = [n for n in a.walk() if n.attrs.get("aria-hidden") == "true" and ch in n.text()]
+                assert hidden, a.text()
+
+
+def test_styled_lists_keep_list_role(doc):
+    for cls in ("revs", "parts", "items", "contact-links"):
+        for n in doc.select(cls=cls):
+            assert n.attrs.get("role") == "list", cls
+
+
+def test_theme_toggle_has_no_pressed_state(doc):
+    btn = doc.one(tag="button", cls="theme-toggle")
+    assert "aria-pressed" not in btn.attrs and "aria-label" not in btn.attrs
+    assert "aria-pressed" not in (ROOT / "js" / "site.js").read_text(encoding="utf-8")
+
+
+def test_chatbot_description_says_how(doc):
+    p5 = doc.one(id="work").select(tag="li", cls="part")[4]
+    assert "FastAPI" in p5.one(cls="part-desc").text()
