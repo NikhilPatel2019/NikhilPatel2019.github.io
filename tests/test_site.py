@@ -213,3 +213,20 @@ def test_tokens_not_focusable():
     js = (ROOT / "js" / "site.js").read_text(encoding="utf-8")
     assert "tabindex" not in js
     assert "tabindex" not in str([n.attrs for n in parse_index().one(cls="tokens").walk()]) 
+
+
+def test_font_licences_ship_with_fonts():
+    for name in ["OFL-IBMPlex.txt", "OFL-FamiljenGrotesk.txt"]:
+        text = (ROOT / "fonts" / name).read_text(encoding="utf-8")
+        assert "SIL OPEN FONT LICENSE" in text.upper()
+
+
+def test_readme_warns_about_resume_privacy():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
+    assert "phone number" in readme and "address" in readme
+
+
+def test_intro_clips_token_tooltips():
+    css = (ROOT / "css" / "site.css").read_text(encoding="utf-8")
+    block = re.search(r"\.intro\s*\{([^}]*)\}", css)
+    assert block and "overflow-x: clip" in block.group(1)

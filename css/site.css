@@ -124,6 +124,8 @@ main > section + section { border-top: var(--rule); }
 .label span { color: var(--muted); font-weight: 400; }
 
 /* ---------- Intro ---------- */
+/* Keeps an open token tooltip from widening the page on narrow screens. */
+.intro { overflow-x: clip; }
 .fig { font: 400 12px/1.4 var(--mono); letter-spacing: .08em; color: var(--accent); scroll-margin-top: 40px; }
 .headline {
   font: 500 clamp(2rem, 5.2vw, 3.75rem)/1.28 var(--display);
