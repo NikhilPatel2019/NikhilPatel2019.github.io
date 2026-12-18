@@ -186,6 +186,7 @@ main > section + section { border-top: var(--rule); }
 .figures span { display: block; margin-top: 6px; font: 400 11px/1.45 var(--mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Revision history ---------- */
+.rev-note { margin: -8px 0 20px; font: 400 12px/1.5 var(--mono); color: var(--muted); }
 .revs { border-bottom: var(--rule); }
 .rev {
   display: grid;

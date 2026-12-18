@@ -138,7 +138,7 @@ All text and background pairs must meet WCAG AA (4.5:1 for body text, 3:1 for la
 ## Addendum (2026-12-18): professional background
 
 Requested by Nikhil after the first build: highlight his professional experience and what he did, and fill out the thin skills section.
-Source: his base résumé (`D:\My Resumes\2026\December\Base resumes\Nikhilkumar_Patel_Full_Stack_Engineer_Resume.pdf`).
+Source: his base full-stack résumé.
 
 - **Employer may be named on the website** (o2h Technology, InfiniumDevIO, the WriteRecruit product). The GitHub profile's company field stays blank. Client names stay anonymised ("a global pharmaceutical client").
 - **Section order:** intro → experience → work (parts list) → skills → contact. The nav becomes Experience · Work · Skills · Contact.
@@ -147,3 +147,10 @@ Source: his base résumé (`D:\My Resumes\2026\December\Base resumes\Nikhilkumar
 - **Specifications**: 8 rows (Languages, Backend, Frontend, Databases, Cloud & DevOps, AI/GenAI, Domain, Delivery), with items rendered as individual ruled tags.
 - **Intro paragraph** rewritten from the résumé summary.
 - **Public résumé PDF**: a copy of the base résumé with the phone number and "Ahmedabad, India" removed (true redaction). Email, LinkedIn and "Open to relocate" stay.
+
+
+## Addendum 2 (2026-12-18): review round
+
+- Email (mailto) and LinkedIn added to Contact, LinkedIn first. Nikhil approved; they are already in the public résumé.
+- A neutral note explains o2h's 2025 title change (SE I/II rank above Senior SE). No promotion counts.
+- WriteRecruit is named once; later mentions say "the job-advert product".

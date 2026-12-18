@@ -230,11 +230,31 @@ def test_no_third_party_resources(doc):
         assert not re.search(r"url\(\s*['\"]?(https?:)?//", css.read_text(encoding="utf-8"))
 
 
+EMAIL = "nikhil.17.patel@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/nikhil-patel-312445149/"
+
+
 def test_no_private_details(doc):
-    text = doc.text()
+    text = doc.text().replace(EMAIL, "")
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
     assert not re.search(r"\d[\d\s-]{9,}\d", text)
-    assert not any(a.attrs.get("href", "").startswith(("tel:", "mailto:")) for a in doc.select(tag="a"))
+    hrefs = [a.attrs.get("href", "") for a in doc.select(tag="a")]
+    assert not any(h.startswith("tel:") for h in hrefs)
+    assert [h for h in hrefs if h.startswith("mailto:")] == [f"mailto:{EMAIL}"]
+
+
+def test_contact_order(doc):
+    hrefs = [a.attrs.get("href") for a in doc.one(id="contact").select(tag="a")]
+    assert hrefs[:4] == [LINKEDIN, f"mailto:{EMAIL}", "https://x.com/its_nikhil_p", GH]
+
+
+def test_title_scheme_note(doc):
+    note = " ".join(doc.one(id="experience").one(cls="rev-note").text().split())
+    assert "title" in note.lower() and "promot" not in note.lower()
+
+
+def test_writerecruit_named_once(doc):
+    assert doc.one(tag="main").text().count("WriteRecruit") == 1
 
 
 def test_light_is_default(doc):
