@@ -125,16 +125,66 @@ def test_projects_in_order(doc):
 
 def test_skills_rows(doc):
     rows = doc.one(id="skills").one(tag="table", cls="spec").select(tag="tr")
-    got = {r.select(tag="th")[0].text().strip(): " ".join(r.select(tag="td")[0].text().split()) for r in rows}
-    assert list(got) == ["Languages", "Frontend", "Backend", "AI/ML"]
-    for want in ["TypeScript", "JavaScript", "Python", "Java"]:
-        assert want in got["Languages"]
-    for want in ["React", "HTML/CSS"]:
-        assert want in got["Frontend"]
-    for want in ["Node.js", "Express", "FastAPI", "Redis", "MongoDB", "NGINX"]:
-        assert want in got["Backend"]
-    for want in ["LLM APIs", "tokenisation", "ML fundamentals"]:
-        assert want in got["AI/ML"]
+    got = {r.select(tag="th")[0].text().strip(): [li.text().strip() for li in r.select(tag="li")] for r in rows}
+    assert list(got) == ["Languages", "Backend", "Frontend", "Databases", "Cloud & DevOps", "AI/GenAI", "Domain", "Delivery"]
+    for row, wants in {
+        "Languages": ["TypeScript", "JavaScript", "Python", "Java", "SQL"],
+        "Backend": ["FastAPI", "Node.js", "Express", "AdonisJS", "Laravel", "REST APIs", "System design"],
+        "Frontend": ["React", "Redux", "HTML/CSS"],
+        "Databases": ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+        "Cloud & DevOps": ["Docker", "Jenkins CI/CD", "NGINX"],
+        "AI/GenAI": ["OpenAI API", "LangChain", "Prompt engineering", "Tokenisation"],
+    }.items():
+        for want in wants:
+            assert want in got[row], (row, want)
+    assert all(len(items) >= 2 for items in got.values())
+
+
+ROLES = [
+    ("Software Engineer II", "o2h Technology", "Mar 2026"),
+    ("Software Engineer I", "o2h Technology", "Mar 2025"),
+    ("Senior Software Engineer", "o2h Technology", "Mar 2024"),
+    ("Associate Software Engineer II", "o2h Technology", "Mar 2023"),
+    ("Associate Software Engineer I", "o2h Technology", "Feb 2022"),
+    ("Full Stack Intern", "InfiniumDevIO", "Oct 2021"),
+]
+
+
+def test_experience_rows(doc):
+    rows = doc.one(id="experience").select(tag="li", cls="rev")
+    assert len(rows) == len(ROLES)
+    for row, (role, company, start) in zip(rows, ROLES):
+        assert row.one(cls="rev-role").text().strip() == role
+        assert company in row.one(cls="rev-org").text()
+        assert row.one(cls="rev-date").text().strip().startswith(start)
+        assert 1 <= len(row.select(tag="li")) <= 4
+
+
+def test_experience_names_clients_generically(doc):
+    text = doc.one(id="experience").text()
+    assert "global pharmaceutical client" in text
+    assert "WriteRecruit" in text and "4.8/5" in text
+
+
+def test_education(doc):
+    edu = " ".join(doc.one(cls="education").text().split())
+    for want in ["B.E. Computer Engineering", "Aditya Silver Oak Institute of Technology", "2017", "2021", "9.3"]:
+        assert want in edu
+
+
+def test_key_figures(doc):
+    figs = doc.one(id="intro").one(cls="figures").select(tag="li")
+    assert len(figs) == 4
+    text = " ".join(f.text() for f in figs)
+    for want in ["5", "4", "4.8/5", "30 s"]:
+        assert want in text
+
+
+def test_nav_matches_sections_in_order(doc):
+    hrefs = [a.attrs["href"] for a in doc.one(tag="ul", id="nav-menu").select(tag="a")]
+    assert hrefs == ["#experience", "#work", "#skills", "#contact"]
+    order = [n.attrs["id"] for n in doc.one(tag="main").children if not isinstance(n, str) and n.tag == "section"]
+    assert order == ["intro", "experience", "work", "skills", "contact"]
 
 
 def test_contact_links(doc):

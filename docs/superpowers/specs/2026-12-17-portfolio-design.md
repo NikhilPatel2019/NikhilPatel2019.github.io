@@ -134,3 +134,16 @@ All text and background pairs must meet WCAG AA (4.5:1 for body text, 3:1 for la
 - The site runs from a local static server with no console errors or failed requests.
 - It has been checked in a browser at desktop (about 1280 px) and phone (375 px) widths, in both themes. The token tooltips work with mouse and touch, and the theme choice survives a reload.
 - Then, and only with Nikhil's yes at each step: create the repo, push, enable Pages, and set the profile website field.
+
+## Addendum (2026-12-18): professional background
+
+Requested by Nikhil after the first build: highlight his professional experience and what he did, and fill out the thin skills section.
+Source: his base résumé (`D:\My Resumes\2026\December\Base resumes\Nikhilkumar_Patel_Full_Stack_Engineer_Resume.pdf`).
+
+- **Employer may be named on the website** (o2h Technology, InfiniumDevIO, the WriteRecruit product). The GitHub profile's company field stays blank. Client names stay anonymised ("a global pharmaceutical client").
+- **Section order:** intro → experience → work (parts list) → skills → contact. The nav becomes Experience · Work · Skills · Contact.
+- **Key figures strip** at the end of the intro: ~5 years shipping production software · 4 promotions at o2h · 4.8/5 client rating (WriteRecruit) · queries cut from 2–3 min to ~30 s.
+- **Experience = "Revision history"**: a drawing's revision table, newest first. Each row has a rev mark, dates, the role and company, and 1–4 achievement lines. o2h rows: SE II (Mar 2026–now), SE I (Mar 2025–Mar 2026), Senior SE (Mar 2024–Mar 2025), Associate SE II (Mar 2023–Mar 2024), Associate SE I (Feb 2022–Mar 2023). Then Full Stack Intern, InfiniumDevIO (Oct 2021–Jan 2022). Education follows as one line: B.E. Computer Engineering, Aditya Silver Oak Institute of Technology, 2017–2021, CGPA 9.3/10.
+- **Specifications**: 8 rows (Languages, Backend, Frontend, Databases, Cloud & DevOps, AI/GenAI, Domain, Delivery), with items rendered as individual ruled tags.
+- **Intro paragraph** rewritten from the résumé summary.
+- **Public résumé PDF**: a copy of the base résumé with the phone number and "Ahmedabad, India" removed (true redaction). Email, LinkedIn and "Open to relocate" stay.
