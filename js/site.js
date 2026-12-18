@@ -50,17 +50,9 @@
       });
     });
 
-    // Keyboard: the group is one tab stop; arrows move between tokens.
-    group.setAttribute('tabindex', '0');
-    group.addEventListener('focus', function () { if (current < 0) show(0); });
-    group.addEventListener('blur', function () { show(-1); });
-    group.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { show(Math.min(current + 1, tokens.length - 1)); e.preventDefault(); }
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { show(Math.max(current - 1, 0)); e.preventDefault(); }
-      else if (e.key === 'Home') { show(0); e.preventDefault(); }
-      else if (e.key === 'End') { show(tokens.length - 1); e.preventDefault(); }
-      else if (e.key === 'Escape') { show(-1); }
-    });
+    // The token row is aria-hidden (screen readers get the plain sentence), so it is
+    // deliberately not focusable: it's a pointer and touch toy. Escape clears it.
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(-1); });
 
     document.addEventListener('pointerdown', function (e) {
       if (!group.contains(e.target)) show(-1);

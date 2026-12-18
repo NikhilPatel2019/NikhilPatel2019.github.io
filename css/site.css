@@ -128,7 +128,7 @@ main > section + section { border-top: var(--rule); }
 .headline {
   font: 500 clamp(2rem, 5.2vw, 3.75rem)/1.28 var(--display);
   letter-spacing: -0.015em;
-  max-width: 19ch;
+  max-width: 23ch;
   margin: 18px 0 14px;
 }
 .tokens { display: inline; }
@@ -154,8 +154,6 @@ main > section + section { border-top: var(--rule); }
   background: var(--ink); color: var(--paper);
   pointer-events: none;
 }
-.tokens:focus-visible { outline: none; }
-.tokens:focus-visible .tk.on { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hint { font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .lede {
   max-width: 58ch; margin-top: 28px;
@@ -176,7 +174,7 @@ main > section + section { border-top: var(--rule); }
 .parts { border-bottom: var(--rule); }
 .part {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) minmax(190px, auto);
+  grid-template-columns: 72px minmax(0, 1fr) 230px;
   gap: 8px 28px;
   padding: 22px 0;
   border-top: var(--rule);
@@ -231,6 +229,12 @@ main > section + section { border-top: var(--rule); }
 [data-theme="dark"] .theme-toggle::before { transform: rotate(180deg); }
 .theme-toggle:hover { color: var(--accent); }
 
+/* ---------- Tablets and narrow laptops ---------- */
+@media (max-width: 960px) {
+  .part { grid-template-columns: 72px minmax(0, 1fr); }
+  .part-meta { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; text-align: left; gap: 8px 18px; }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
   body { padding: 10px; }
@@ -254,11 +258,15 @@ main > section + section { border-top: var(--rule); }
   .js .nav.open ul { display: flex; }
   .js .nav li + li { border-top: var(--rule); }
   .js .nav a { display: block; padding: 14px 16px; }
-  .nav ul { gap: 16px; }
+  /* No JS: links drop to their own row under the brand. */
+  html:not(.js) .bar { flex-wrap: wrap; }
+  html:not(.js) .nav { order: 4; flex-basis: 100%; margin-left: 0; }
+  html:not(.js) .nav ul { flex-wrap: wrap; gap: 10px 20px; }
 
   .part { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
+  .part-meta { grid-column: 1; }
   .part-id { line-height: 1.4; }
-  .part-meta { align-items: flex-start; text-align: left; margin-top: 6px; gap: 8px; }
+  .part-meta { flex-direction: column; align-items: flex-start; margin-top: 6px; gap: 8px; }
   .dim-r { display: none; }
   .dim { margin-top: 36px; }
   .spec th, .contact-links li { grid-template-columns: 96px 1fr; }

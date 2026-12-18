@@ -206,3 +206,10 @@ def test_meta(doc):
     assert head.one(tag="meta", name="twitter:card").attrs.get("content")
     assert head.one(tag="link", rel="canonical").attrs["href"] == "https://nikhilpatel2019.github.io/"
     assert head.one(tag="link", rel="icon").attrs["href"] == "favicon.svg"
+
+
+def test_tokens_not_focusable():
+    """The token row is aria-hidden, so nothing inside it may take keyboard focus."""
+    js = (ROOT / "js" / "site.js").read_text(encoding="utf-8")
+    assert "tabindex" not in js
+    assert "tabindex" not in str([n.attrs for n in parse_index().one(cls="tokens").walk()]) 
