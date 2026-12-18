@@ -163,7 +163,23 @@ def test_experience_rows(doc):
 def test_experience_names_clients_generically(doc):
     text = doc.one(id="experience").text()
     assert "global pharmaceutical client" in text
-    assert "WriteRecruit" in text and "4.8/5" in text
+    assert "WriteRecruit" in text
+
+
+def test_no_revision_letters(doc):
+    assert doc.one(id="experience").select(cls="rev-mark") == []
+
+
+def test_no_bragging_figures(doc):
+    text = " ".join(doc.one(tag="main").text().split()).lower()
+    for brag in ["promotion", "2–3 minutes", "30 s", "30 seconds", "4.8/5"]:
+        assert brag not in text, brag
+
+
+def test_lede_is_professional(doc):
+    lede = " ".join(doc.one(cls="lede").text().split())
+    assert "In my own time" not in lede
+    assert "o2h Technology" in lede
 
 
 def test_education(doc):
@@ -175,9 +191,9 @@ def test_education(doc):
 def test_key_figures(doc):
     figs = doc.one(id="intro").one(cls="figures").select(tag="li")
     assert len(figs) == 4
-    text = " ".join(f.text() for f in figs)
-    for want in ["5", "4", "4.8/5", "30 s"]:
-        assert want in text
+    text = " ".join(" ".join(f.text().split()) for f in figs)
+    for want in ["2021", "Life sciences", "LLM", "FastAPI"]:
+        assert want in text, want
 
 
 def test_nav_matches_sections_in_order(doc):
